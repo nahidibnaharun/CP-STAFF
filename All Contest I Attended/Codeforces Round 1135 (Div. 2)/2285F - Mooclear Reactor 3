@@ -1,0 +1,168 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+using ull = unsigned long long;
+using ld = long double;
+using ui = unsigned int;
+
+const int INF = 1e9+5;
+const int MOD = 1e9+7;
+const int MAX = 1e5+5;
+
+/*
+//      _   __  ___  __   __ _______ _______
+//     / | / / / _ \ \ \__\ \\__  __\\  __  \
+//    /  |/ / / /_\ \  \  ___ \  \ \   \ \  \  \
+//   / /|  / / ____  \ \  \  \ \ _\ \___\ \/  /
+//  /_/ |_/ /_/    \__\ \_\  \_\\______\\___/
+//
+// ID: mdnahidibnaharun
+// LANG: C++
+// TASK: practice
+*/
+
+void solve(){
+
+    int n, m, q;
+    cin >> n >> m >> q;
+
+    vector<vector<int>> r(n);
+
+    for(int i = 0; i < m; i++){
+        int x, y;
+        cin >> x >> y;
+
+        --x;
+        --y;
+
+        r[x].push_back(y);
+        r[y].push_back(x);
+    }
+
+    for(auto &i : r){
+        sort(i.begin(), i.end());
+    }
+
+    vector<int> c(n), s(n), d(n);
+    vector<vector<int>> a(n);
+
+    int ans = n;
+    int threshold = sqrt(m) / 5;
+
+    for(int i = 0; i < n; i++){
+        c[i] = i;
+        s[i] = 1;
+        d[i] = r[i].size();
+        a[i] = {i};
+    }
+
+    while(q--){
+
+        int u, v;
+        cin >> u >> v;
+
+        u = c[--u];
+        v = c[--v];
+
+        if(u != v){
+
+            bool e = 0;
+
+            if(make_pair(d[u], s[u]) < make_pair(d[v], s[v])){
+                swap(u, v);
+            }
+
+            if(d[v] == 0){
+
+            }
+            else if(max(s[u], s[v]) > threshold){
+
+                for(int i : a[v]){
+                    for(int j : r[i]){
+                        if(c[j] == u){
+                            e = 1;
+                        }
+                    }
+                }
+
+            }
+            else{
+
+                for(int i : a[v]){
+
+                    if(r[i].empty()){
+                        continue;
+                    }
+
+                    for(int j : a[u]){
+                        if(binary_search(r[i].begin(), r[i].end(), j)){
+                            e = 1;
+                            break;
+                        }
+                    }
+                }
+
+            }
+
+            if(e){
+
+                ans += s[u] + s[v] - 2;
+
+                vector<int> b;
+
+                for(int i : a[u]){
+                    b.push_back(i);
+                }
+
+                for(int i : a[v]){
+                    b.push_back(i);
+                }
+
+                for(int i : b){
+                    c[i] = i;
+                    s[i] = 1;
+                    d[i] = r[i].size();
+                    a[i] = {i};
+                }
+
+            }
+            else{
+
+                ans--;
+
+                if(s[u] < s[v]){
+                    swap(u, v);
+                }
+
+                for(int i : a[v]){
+                    a[u].push_back(i);
+                    c[i] = u;
+                }
+
+                a[v].clear();
+                s[u] += s[v];
+                d[u] += d[v];
+
+            }
+
+        }
+
+        cout << ans << '\n';
+    }
+}
+
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll t;
+    cin >> t;
+
+    while(t--){
+        solve();
+    }
+
+    return 0;
+}

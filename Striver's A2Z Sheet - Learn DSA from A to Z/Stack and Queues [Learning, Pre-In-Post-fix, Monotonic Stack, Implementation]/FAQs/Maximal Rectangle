@@ -1,0 +1,33 @@
+class Solution {
+public:
+    int check(vector<int>hg){
+        int ans=0;
+        vector<int>st;
+        int n=hg.size();
+        for(int i=0 ;i<=n;i++){
+            int h=(i==n)?0:hg[i];
+
+            while(!st.empty() && hg[st.back()]>h){
+                int x=hg[st.back()];
+                st.pop_back();
+                int w=st.empty()?i:i-st.back()-1;
+                ans=max(ans,w*x);
+            }
+            st.push_back(i);
+        }return ans;
+    }
+    int maximalRectangle(vector<vector<char>>& matrix) {
+        int ans=0 ,row=matrix[0].size(),col=matrix.size();
+
+        vector<int>hg(row,0);
+
+        for(int i=0;i<col;i++){
+            for(int j=0;j<row;j++){
+                if(matrix[i][j]=='0')hg[j]=0;
+                else hg[j]++;
+            }
+            ans=max(ans,check(hg));
+        }
+        return ans;
+    }
+};

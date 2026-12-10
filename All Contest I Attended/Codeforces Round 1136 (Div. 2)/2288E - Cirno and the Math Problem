@@ -1,0 +1,147 @@
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+using ull = unsigned long long;
+using ld = long double;
+using ui = unsigned int;
+
+const int INF = 1e9+5;
+const int MOD = 1000000007;
+const int MAX = 500005;
+
+/*
+//      _   __  ___  __   __ _______ _______
+//     / | / / / _ \ \ \__\ \\__  __\\  __  \
+//    /  |/ / / /_\ \ \  ___ \  \ \   \ \  \  \
+//   / /|  / / ____  \ \  \  \ \ _\ \___\ \/  /
+//  /_/ |_/ /_/    \__\ \_\  \_\\______\\___/
+//
+// ID: mdnahidibnaharun
+// LANG: C++
+// TASK: practice
+*/
+
+const int N = 50010;
+
+int pri[N], mu[N];
+
+void init() {
+    mu[1] = 1;
+
+    vector<int> primes;
+
+    for (int x = 2; x < N; x++) {
+        if (!pri[x]) {
+            primes.push_back(x);
+            mu[x] = -1;
+        }
+
+        for (int p : primes) {
+            if (x * p >= N) break;
+
+            pri[x * p] = 1;
+
+            if (x % p == 0) {
+                mu[x * p] = 0;
+                break;
+            }
+            else {
+                mu[x * p] = -mu[x];
+            }
+        }
+    }
+}
+
+struct que {
+    int id;
+    int n, m;
+
+    bool operator<(const que& o) const {
+        if (o.m != m) return m < o.m;
+        return id < o.id;
+    }
+};
+
+void solve() {
+    int q;
+    cin >> q;
+
+    vector<que> t(q);
+    vector<int> ans(q);
+
+    for (int i = 0; i < q; i++) {
+        cin >> t[i].n >> t[i].m;
+        t[i].id = i;
+    }
+
+    sort(t.begin(), t.end());
+
+    int p = 0;
+    int m = 50000;
+
+    vector<bitset<50000>> dp(m + 1);
+
+    dp[1][0] = 1;
+
+    bitset<50000> res;
+    res[0] = 1;
+
+    while (p < q && t[p].m == 1) {
+        ans[t[p].id] = res[t[p].n - 1];
+        p++;
+    }
+
+    dp[1] <<= 1;
+
+    for (int j = 2; j <= m; j++) {
+        bitset<50000> tmp;
+
+        for (int i = 1; i * i <= j; i++) {
+            if (j % i) continue;
+
+            if (mu[i]) {
+                tmp ^= dp[i];
+            }
+
+            if (j / i != i) {
+                if (mu[j / i]) {
+                    tmp ^= dp[j / i];
+                }
+            }
+        }
+
+        tmp[0] = 1;
+        res ^= tmp;
+
+        while (p < q && t[p].m == j) {
+            ans[t[p].id] = res[t[p].n - 1];
+            p++;
+        }
+
+        tmp <<= 1;
+
+        for (int i = 1; i * i <= j; i++) {
+            if (j % i) continue;
+
+            dp[i] ^= tmp;
+
+            if (j / i != i) {
+                dp[j / i] ^= tmp;
+            }
+        }
+    }
+
+    for (auto &u : ans) {
+        cout << u << '\n';
+    }
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    init();
+    solve();
+
+    return 0;
+}

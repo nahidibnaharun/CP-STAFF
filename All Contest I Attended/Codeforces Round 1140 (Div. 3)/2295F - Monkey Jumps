@@ -1,0 +1,113 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+using ull = unsigned long long;
+using ld = long double;
+using ui = unsigned int;
+
+const int INF = 1e9+5;
+const int MOD = 1000000007;
+const int MAX = 500005;
+
+/*
+//      _   __  ___  __   __ _______ _______
+//     / | / / / _ \ \ \__\ \\__  __\\  __  \
+//    /  |/ / / /_\ \ \  ___ \  \ \   \ \  \  \
+//   / /|  / / ____  \ \  \  \ \ _\ \___\ \/  /
+//  /_/ |_/ /_/    \__\ \_\  \_\\______\\___/
+//
+// ID: mdnahidibnaharun
+// LANG: C++
+// TASK: practice
+*/
+
+const ll INFLL = 1e18;
+
+ll n, m, s;
+ll d[MAX], h[MAX];
+vector<ll> graph[MAX];
+ll cur[MAX];
+
+bool cmp(ll x, ll y){
+    return h[x] < h[y];
+}
+
+void solve(){
+    cin >> n >> m >> s;
+
+    for(int i=1; i<=n; i++){
+        graph[i].clear();
+        d[i] = INFLL;
+        cur[i] = 0;
+        cin >> h[i];
+    }
+
+    for(int i=1; i<=m; i++){
+        ll u, v;
+        cin >> u >> v;
+
+        graph[u].push_back(v);
+        graph[v].push_back(u);
+    }
+
+    for(int i=1; i<=n; i++){
+        sort(graph[i].begin(), graph[i].end(), cmp);
+    }
+
+    queue<ll> q;
+    q.push(s);
+    d[s] = 0;
+
+    while(!q.empty()){
+        ll u = q.front();
+        q.pop();
+
+        for(auto v : graph[u]){
+            if(h[v] > h[u]) continue;
+
+            if(d[v] > d[u] + 1){
+                d[v] = d[u] + 1;
+                q.push(v);
+            }
+
+            ll limit = 2 * h[u] - h[v];
+
+            while(cur[v] < graph[v].size()){
+                ll k = graph[v][cur[v]];
+
+                if(h[k] <= limit){
+                    cur[v]++;
+
+                    if(d[u] + 1 < d[k]){
+                        d[k] = d[u] + 1;
+                        q.push(k);
+                    }
+                }
+                else{
+                    break;
+                }
+            }
+        }
+    }
+
+    for(int i=1; i<=n; i++){
+        if(d[i] == INFLL) d[i] = -1;
+        cout << d[i] << " ";
+    }
+    cout << '\n';
+}
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll t;
+    cin >> t;
+
+    while(t--){
+        solve();
+    }
+
+    return 0;
+}

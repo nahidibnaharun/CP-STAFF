@@ -1,0 +1,92 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+using ull = unsigned long long;
+using ld = long double;
+using ui = unsigned int;
+const int INF = 1e9+5;
+const int MOD = 1000000007;
+const int MAX = 500005;
+#define endl '\n'
+
+/*
+//      _   __  ___  __   __ _______ _______
+//     / | / / / _ \ \ \__\ \\__  __\\  __  \
+//    /  |/ / / /_\ \ \  ___ \  \ \   \ \  \  \
+//   / /|  / / ____  \ \  \  \ \  \  \ \ _\ \___\ \/  /
+//  /_/ |_/ /_/    \__\ \_\  \_\\______\\___/
+//
+// ID: mdnahidibnaharun
+// LANG: C++
+// TASK: practice
+*/
+
+bool isVowel(char c){
+    return c=='A' || c=='E' || c=='I' ||
+           c=='O' || c=='U';
+}
+
+void solve(){   
+    
+    string s;
+    cin >> s;
+
+    int n=s.size();
+
+    bool ok=false;
+
+    if(!isVowel(s[0])){
+        for(char c:s){
+            if(isVowel(c)){
+                ok=true;
+                break;
+            }
+        }
+
+        if(ok){
+            cout << -1 << endl;
+        }
+        else{
+            cout << s << endl;
+        }
+
+        return;
+    }
+
+    string ans(n,' ');
+
+    int first=0,last=n-1;
+
+    for(int i=n-1;i>0;i--){
+
+        if(isVowel(s[last])){
+            swap(first,last);
+        }
+
+        ans[i]=s[last];
+
+        if(last<first) last++;
+        else last--;
+    }
+
+    ans[0]=s[first];
+
+    cout << ans << endl;
+    
+}
+
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll t;
+    cin >> t;
+
+    while(t--){
+        solve();
+    }
+
+    return 0;
+}

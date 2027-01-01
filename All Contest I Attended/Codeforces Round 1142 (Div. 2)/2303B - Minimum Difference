@@ -1,0 +1,55 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+using ull = unsigned long long;
+using ld = long double;
+using ui = unsigned int;
+
+const int INF = 1e9+5;
+const int MOD = 1000000007;
+const int MAX = 500005;
+
+const int N = 200005;
+
+ll n, s, a[N];
+
+void solve(){
+    cin >> n >> s;
+
+    ll mn = n * (n + 1) / 2;
+
+    if(s < mn){
+        cout << -1 << '\n';
+        return;
+    }
+
+    ll x = (s - mn) / n;
+    ll rem = (s - mn) % n;
+
+    for(int i = 1; i <= n; i++){
+        a[i] = i + x;
+
+        if(i > n - rem){
+            a[i]++;
+        }
+    }
+
+    for(int i = 1; i <= n; i++){
+        cout << a[i] << " \n"[i == n];
+    }
+}
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    ll t;
+    cin >> t;
+
+    while(t--){
+        solve();
+    }
+
+    return 0;
+}
